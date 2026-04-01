@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آل ســتـارك</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: url("strkpk.png") no-repeat center center/cover;
+      min-height: 100vh;
+      color: white;
+    }
+
+    .overlay {
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 30px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .header h1 {
+      font-size: 48px;
+      color: #ff2e2e;
+      text-shadow: 0 0 12px rgba(255, 0, 0, 0.6);
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 18px;
+      color: #ddd;
+    }
+
+    .layout {
+      display: flex;
+      gap: 25px;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .tabs-section {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .leaders-side {
+      width: 320px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.10);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      background: #b30000;
+      transform: translateY(-2px);
+    }
+
+    .tab-content {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 25px;
+      line-height: 2;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tab-content h2 {
+      color: #ff4040;
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+
+    .tab-content h3 {
+      color: #ffd1d1;
+      margin: 18px 0 10px;
+      font-size: 22px;
+    }
+
+    .tab-content p,
+    .tab-content li {
+      color: #f1f1f1;
+      font-size: 17px;
+    }
+
+    .tab-content ul {
+      padding-right: 20px;
+    }
+
+    .leaders-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
+      position: sticky;
+      top: 20px;
+    }
+
+    .leaders-box h2 {
+      text-align: center;
+      color: #ff3c3c;
+      margin-bottom: 18px;
+      font-size: 28px;
+    }
+
+    .leader-card {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-right: 4px solid #ff2e2e;
+    }
+
+    .leader-card h3 {
+      color: #ffffff;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .leader-card p {
+      color: #ddd;
+      font-size: 16px;
+    }
+
+    .discord-btn,
+    .ticket-btn {
+      display: inline-block;
+      margin-top: 12px;
+      margin-left: 10px;
+      background: #5865F2;
+      color: white;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .ticket-btn {
+      background: #d10000;
+    }
+
+    .discord-btn:hover,
+    .ticket-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .gallery,
+    .video-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .media-card {
+      background: rgba(0, 0, 0, 0.30);
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .media-card img,
+    .media-card video {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .apply-box {
+      margin-top: 20px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 15px;
+      border-radius: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .leaders-side {
+        width: 100%;
+      }
+
+      .leaders-box {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <div class="header">
+      <h1>آل ســتـارك</h1>
+      <p>الموقع الرسمي لعصابة آل ســتـارك</p>
+    </div>
+
+    <div class="layout">
+
+      <div class="tabs-section">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="openTab(event, 'crime')">إجرام آل ســتـارك</button>
+          <button class="tab-btn" onclick="openTab(event, 'info')">معلومات آل ســتـارك</button>
+          <button class="tab-btn" onclick="openTab(event, 'apply')">تقديم على العصابه</button>
+        </div>
+
+        <div id="crime" class="tab-content active">
+          <h2>إجرام آل ســتـارك</h2>
+
+          <div class="video-gallery">
+            <div class="media-card">
+              <video controls>
+                <source src="Video Project 131.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <div class="media-card">
+              <video controls>
+                <source src="Video_Project_106.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <div class="media-card">
+              <video controls>
+                <source src="لعب.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <div class="media-card">
+              <video controls>
+                <source src="نواف حسن وخوانه.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <div class="media-card">
+              <video controls>
+                <source src="Video Project 123.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <div class="media-card">
+              <video controls>
+                <source src="Video Project 134.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <div class="media-card">
+              <video controls>
+                <source src="Video_Project_93.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <div class="media-card">
+              <video controls>
+                <source src="Video_Project_100_2.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+
+        <div id="info" class="tab-content">
+          <h2>معلومات آل ســتـارك</h2>
+          <p>آل ســتـارك من العصابات القوية والمنظمة، وتتميز بالهيبة والانضباط والولاء.</p>
+
+          <h3>حد القاده</h3>
+          <ul>
+            <li>القائد: جهاد آل ســتـارك</li>
+            <li>النائب: حسن آل ســتـارك</li>
+          </ul>
+
+          <h3>صور آل ســتـارك</h3>
+          <div class="gallery">
+            <div class="media-card">
+              <img src="strkpk.png" alt="صورة آل ستارك">
+            </div>
+          </div>
+
+           <h3>فيديو آل ســتـارك</h3>
+          <div class="media-card">
+              <video controls>
+                <source src="Video_Project_100_2.mp4" type="video/mp4">
+              </video>
+            </div>
+          <h3>رابط الديسكورد</h3>
+          <a class="discord-btn" href="https://discord.gg/ChvVDScxB" target="_blank">دخول الديسكورد</a>
+        </div>
+
+        <div id="apply" class="tab-content">
+          <h2>تقديم على العصابه</h2>
+          <p>إذا بدك تنضم إلى آل ســتـارك، ادخل الديسكورد وقدّم من خلال التكت.</p>
+
+          <div class="apply-box">
+            <h3>طريقة التقديم</h3>
+            <p>اضغط على أحد الأزرار التالية:</p>
+            <a class="discord-btn" href="https://discord.gg/ChvVDScxB" target="_blank">دخول ديسكورد</a>
+            <a class="ticket-btn" href="https://discord.gg/ChvVDScxB" target="_blank">فتح تكت تقديم</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="leaders-side">
+        <div class="leaders-box">
+          <h2>القــادة</h2>
+
+          <div class="leader-card">
+            <h3>القائد</h3>
+            <p>جهاد آل ســتـارك</p>
+          </div>
+
+          <div class="leader-card">
+            <h3>النائب</h3>
+            <p>حسن آل ســتـارك</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function openTab(event, tabId) {
+      let contents = document.querySelectorAll('.tab-content');
+      let buttons = document.querySelectorAll('.tab-btn');
+
+      contents.forEach(content => {
+        content.classList.remove('active');
+      });
+
+      buttons.forEach(button => {
+        button.classList.remove('active');
+      });
+
+      document.getElementById(tabId).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
